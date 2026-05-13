@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - S R Classes</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            S R Classes
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/courses">Courses</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/registration">Register</a></li>
+            <li><a href="/feedback">Feedback</a></li>
+            <li><a href="/prediction">AI Prediction</a></li>
+            <li><a href="/login">Admin</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- Registration Form -->
+
+    <section class="page-section">
+
+        <h1>Student Registration</h1>
+
+        <form class="registration-form" method="POST">   
+
+            <input type="text" name="full_name" placeholder="Enter Full Name" required>
+
+            <input type="email" name="email" placeholder="Enter Email" required>
+
+            <input type="text" name="phone" placeholder="Enter Phone Number" required>
+
+            <select name="student_class" required>
+                <option>Select Class</option>
+                <option>5th</option>
+                <option>6th</option>
+                <option>7th</option>
+                <option>8th</option>
+                <option>9th</option>
+                <option>10th</option>
+                <option>11th</option>
+                <option>12th</option>
+            </select>
+
+            <textarea name="message" placeholder="Additional Message"></textarea>
+
+            <button type="submit">Register Now</button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer class="footer">
+
+        <h2>S R Classes</h2>
+
+        <p>Improvement beyound your Expectations</p>
+
+        <p>© 2026 S R Classes | All Rights Reserved</p>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Prediction</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            S R Classes AI Prediction
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/prediction">Prediction</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Prediction Form -->
+
+    <section class="page-section">
+
+        <h1>Student Performance Prediction</h1>
+
+        <form class="registration-form" method="POST">
+
+            <input
+                type="number"
+                name="attendance"
+                placeholder="Attendance Percentage"
+                required
+            >
+
+            <input
+                type="number"
+                name="study_hours"
+                placeholder="Study Hours Per Day"
+                required
+            >
+
+            <input
+                type="number"
+                name="marks"
+                placeholder="Test Marks"
+                required
+            >
+
+            <button type="submit">
+                Predict Performance
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="prediction-result">
+
+            Predicted Performance:
+            <span>{{ result }}</span>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</body>
+</html>

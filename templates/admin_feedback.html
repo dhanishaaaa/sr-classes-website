@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Feedback</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Feedback Management
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="/admin">Admin</a></li>
+            <li><a href="/logout">Logout</a></li>
+
+        </ul>
+
+    </nav>
+
+    <section class="page-section">
+
+        <h1>Student Feedback</h1>
+
+        <div class="table-container">
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Rating</th>
+                    <th>Feedback</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for feedback in feedbacks %}
+
+                <tr>
+
+                    <td>{{ feedback.id }}</td>
+
+                    <td>{{ feedback.student_name }}</td>
+
+                    <td>{{ feedback.rating }}</td>
+
+                    <td>{{ feedback.message }}</td>
+
+                    <td>
+
+                        <a
+                            href="/delete-feedback/{{ feedback.id }}"
+                            class="delete-btn"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

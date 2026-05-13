@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            S R Classes
+        </div>
+
+        <ul class="nav-links">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/feedback">Feedback</a></li>
+            <li><a href="/login">Admin</a></li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Feedback Form -->
+
+    <section class="page-section">
+
+        <h1>Student Feedback</h1>
+
+        <form class="registration-form" method="POST">
+
+            <input
+                type="text"
+                name="student_name"
+                placeholder="Enter Your Name"
+                required
+            >
+
+            <select name="rating" required>
+
+                <option value="">Select Rating</option>
+
+                <option>⭐ 1</option>
+                <option>⭐ 2</option>
+                <option>⭐ 3</option>
+                <option>⭐ 4</option>
+                <option>⭐ 5</option>
+
+            </select>
+
+            <textarea
+                name="message"
+                placeholder="Write Your Feedback"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Submit Feedback
+            </button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

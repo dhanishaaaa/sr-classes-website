@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+<!-- Dashboard Container -->
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>S R Classes</h2>
+
+        <ul>
+
+            <li><a href="/admin">Dashboard</a></li>
+
+            <li><a href="/add-result">Add Results</a></li>
+
+            <li><a href="/admin-feedback">Feedbacks</a></li>
+
+            <li><a href="/prediction">AI Prediction</a></li>
+
+            <li><a href="/logout">Logout</a></li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <h1 class="dashboard-title">
+            Admin Dashboard
+        </h1>
+
+        <!-- Analytics Cards -->
+
+        <div class="analytics-container">
+
+            <div class="analytics-card">
+
+                <h2>{{ total_students }}</h2>
+
+                <p>Total Students</p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h2>{{ total_feedbacks }}</h2>
+
+                <p>Total Feedbacks</p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h2>{{ total_results }}</h2>
+
+                <p>Total Results</p>
+
+            </div>
+
+        </div>
+
+        <!-- Chart -->
+
+        <div class="chart-container">
+
+            <canvas id="analyticsChart"></canvas>
+
+        </div>
+
+        <!-- Table -->
+        <h2 class="table-heading">
+            Student Registrations
+        </h2>
+
+        <div class="modern-table">
+
+            <table>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Class</th>
+                    <th>Action</th>
+
+                </tr>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ student.full_name }}</td>
+
+                    <td>{{ student.email }}</td>
+
+                    <td>{{ student.phone }}</td>
+
+                    <td>{{ student.student_class }}</td>
+
+                    <td>
+
+                        <a href="/delete/{{ student.id }}"
+                           class="delete-btn">
+
+                           Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+            <!-- Results Table -->
+
+        <h2 class="table-heading">
+            Top Results
+        </h2>
+
+        <div class="modern-table">
+
+            <table>
+
+                <tr>
+
+                    <th>No.</th>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Percentage</th>
+                    <th>Action</th>
+
+                </tr>
+
+                {% for result in results %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ result.student_name }}</td>
+
+                    <td>{{ result.student_class }}</td>
+
+                    <td>{{ result.percentage }}%</td>
+
+                    <td>
+
+                        <a
+                            href="/delete-result/{{ result.id }}"
+                            class="delete-btn"
+                        >
+                            Delete
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Chart Script -->
+
+<script>
+
+const ctx = document.getElementById('analyticsChart').getContext('2d');
+
+const analyticsData = JSON.parse(
+    '{{ [total_students|default(0)|int,total_feedbacks|default(0)|int,total_results|default(0)|int] | tojson }}'
+);
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Students',
+            'Feedbacks',
+            'Results'
+        ],
+
+        datasets: [{
+
+            label: 'S R Classes Analytics',
+
+            data: analyticsData,
+
+            borderWidth: 2
+
+        }]
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
